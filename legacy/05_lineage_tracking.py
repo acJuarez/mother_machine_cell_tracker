@@ -8,7 +8,20 @@ import tifffile
 import glob
 from sklearn.preprocessing import StandardScaler
 from torch_geometric.loader import DataLoader
-from mmtrack import bh_track, lineage_detection, plot_cells
+from mmtrack import plot_cells
+
+# `legacy/mmtrack/` is not a package; its modules are loaded by path. Run from the repo root.
+def _legacy(module_name):
+    import importlib.util, os
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                        'mmtrack', module_name + '.py')
+    spec = importlib.util.spec_from_file_location(module_name, path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+bh_track = _legacy('bh_track')
+lineage_detection = _legacy('lineage_detection')
 from datetime import datetime
 
 # --- Local Model Path Constants (From your environment) ---
