@@ -1,7 +1,7 @@
 """Burst detection: the three definitions (v1, v2, v3), the hand labels, and the build.
 
 V1 = hand built rule with four different routes, incomplete and both missed and overclassified bursts that were not bursts 
-V2 = a gradient boosted classifier trained from 2 subgen and 1 constitutive gene of data 
+V2 = a gradient boosted classifier trained from hand labels on a subset of the reviewed genes 
 V3 = a monotone gradient-boosted classifier from annotated data of every kymograph availble excluding mazF and hupA
 manual = manually annotated bursts used for training and validation 
 
@@ -554,7 +554,7 @@ BURST_DEF_V1 = {
     'merge_gap_cell_lengths': 1.5,    # ... and this close in y are one burst
     'merge_keep': 'earliest',     # report the ONSET of a merged burst
     'split_gap_cell_lengths': 1.5,    # cut a lineage family where its cells are this far apart
-    'constitutive_genes': ('mazF', 'hupA', 'chpS'),   # only tags `is_constitutive`
+    'constitutive_genes': ('mazF', 'hupA'),   # only tags `is_constitutive`
 }
 
 # Route precedence, strongest first. Picks an episode's representative peak and the survivor

@@ -131,16 +131,14 @@ def constitutive_brightness_test(df, value_col=FLUOR_COL,
                                  constitutive=CONSTITUTIVE_GENES):
     from scipy.stats import mannwhitneyu
     _, per_exp = fluor_by_gene(df, value_col=value_col)
-    rows = []
-    for name, gset in (('all', tuple(constitutive)),
-                       ('without chpS', tuple(g for g in constitutive if g != 'chpS'))):
-        a = per_exp.loc[per_exp['gene'].isin(gset), 'mean']
-        b = per_exp.loc[~per_exp['gene'].isin(gset), 'mean']
-        u, pv = mannwhitneyu(a, b, alternative='greater')
-        rows.append({'value_col': value_col, 'set': name, 'genes': '+'.join(gset),
-                     'n_const': len(a), 'n_other': len(b),
-                     'median_const': round(float(a.median()), 4),
-                     'median_other': round(float(b.median()), 4),
-                     'fold': round(float(a.median() / b.median()), 2),
-                     'U': float(u), 'p_one_sided': float(pv)})
+    gset = tuple(constitutive)
+    a = per_exp.loc[per_exp['gene'].isin(gset), 'mean']
+    b = per_exp.loc[~per_exp['gene'].isin(gset), 'mean']
+    u, pv = mannwhitneyu(a, b, alternative='greater')
+    rows = [{'value_col': value_col, 'set': 'all', 'genes': '+'.join(gset),
+             'n_const': len(a), 'n_other': len(b),
+             'median_const': round(float(a.median()), 4),
+             'median_other': round(float(b.median()), 4),
+             'fold': round(float(a.median() / b.median()), 2),
+             'U': float(u), 'p_one_sided': float(pv)}]
     return pd.DataFrame(rows)

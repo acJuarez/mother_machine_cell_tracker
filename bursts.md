@@ -158,7 +158,7 @@ ever reach their own height bar.**
 - It reaches the two documented near-misses no height bar reaches: gfcE 013/153 f31 and alkA
   001/1192 f9.
 - **κ = 4.0 is a deliberate call.** 1.5 gives 523 events and breaks every regression trench. No κ
-  both adds events and keeps the constitutive controls at zero.
+  both adds events and keeps hupA and mazF at zero.
 - **Its one hupA event** (012/1165 f81) is bright but not prominent. A marginal distribution
   cannot see a rise.
 - **It is evaluated before the fold routes' height floor.** Inheriting that floor would cost
@@ -323,9 +323,10 @@ and it is load-bearing:
 - **Rejected, not snapped:** a label that resolves to no cell-frame goes to the recheck file with
   a diagnosis. Snapping would invent ground truth.
 
-**"Constitutive genes must score ≈ 0" is wrong.** chpS is the brightest reviewed gene. It carries
+**"A bright gene must score ≈ 0" is wrong.** chpS is the brightest reviewed gene. It carries
 100 labels at the joint-highest label rate of any gene (15.04 per 1,000 cell-frames). Its
 within-trench CV (0.347) is *above* hupA's (0.246) and mazF's (0.271): bright but not flat.
+Brightness is not flatness, and a high mean is no reason to expect zero events.
 - **v2 on chpS.** Measured against the labels, 82 of v2's 94 chpS events are correct (P 0.872 /
   R 0.820).
 - **Not transitive.** hupA and mazF still have no labels.
