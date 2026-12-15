@@ -24,7 +24,7 @@ GENE_COLOR = {
     'mazF': '#bcbd22',   # olive
 }
 
-CONSTITUTIVE_GENES = ('hupA', 'mazF', 'chpS')
+CONSTITUTIVE_GENES = ('hupA', 'mazF')
 
 _CFG = {'out_dir': 'notebooks/figures', 'save': False, 'label': '', 'suffix': ''}
 
@@ -146,7 +146,7 @@ def bursts_per_cell_cycle(bursts, divisions, version='v1', exclude_jumps=False, 
         divisions: one row per division event.
         version: 'v1', 'v2', 'v3' or 'manual' -- a `burst_{version}` column on the union.
 
-    Returns a DataFrame indexed by gene, sorted descending, with a recomputed TOTAL row.
+    Returns a DataFrame indexed by gene, sorted ascending, with a recomputed TOTAL row.
     The count column is named `n_divisions` under either denominator: read `denom_kind` to
     know which one it holds.
     """
@@ -189,7 +189,7 @@ def bursts_per_cell_cycle(bursts, divisions, version='v1', exclude_jumps=False, 
     out['def_version'] = version
     out['denom_kind'] = kind
 
-    body = out.drop(index='TOTAL').sort_values('per_cell_cycle', ascending=False)
+    body = out.drop(index='TOTAL').sort_values('per_cell_cycle', ascending=True)
     return pd.concat([body, out.loc[['TOTAL']]])
 
 
@@ -211,7 +211,7 @@ def plot_burst_counts(bursts, version='v1', by_experiment=True, unmeasured=(), l
         return None
 
     per_exp = b.groupby(['gene', 'experiment_name'], observed=True).size()
-    totals = per_exp.groupby('gene').sum().sort_values(ascending=False)
+    totals = per_exp.groupby('gene').sum().sort_values(ascending=True)
     genes = list(totals.index)
     constitutive = set(CONSTITUTIVE_GENES)
 
@@ -300,10 +300,6 @@ def plot_bursts_per_cell_cycle(bursts, divisions, version='v1', exclude_jumps=Fa
         _label_bars(ax, x, val, top, notes=notes)
         ax.set_ylim(0, top * 1.22)
         note_txt = ''
-
-    if unmeasured:
-        ax.text(0.99, 0.97, 'NOT MEASURED (no labels exist): ' + ', '.join(unmeasured),
-                transform=ax.transAxes, ha='right', va='top', fontsize=8, color='0.35')
 
     ax.set_xticks(x, genes)
     ax.set_ylabel('bursts per cell cycle')
